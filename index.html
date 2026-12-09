@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOWE | JV Financial Model</title>
+<style>
+:root{--ink:#17212b;--muted:#64748b;--line:#e5eaf0;--blue:#2457a7;--teal:#168477;--pale:#f6f8fb;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:34px 42px 50px}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:750}
+h1{font-size:30px;letter-spacing:-.04em;margin:7px 0 4px}h2{font-size:17px;margin:0 0 16px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px}.tag{border:1px solid var(--line);border-radius:20px;padding:7px 12px;color:#526173;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:22px;align-items:start}
+.panel,.metric,.chart-card{border:1px solid var(--line);border-radius:13px;background:#fff}
+.panel{padding:20px;position:sticky;top:16px}.control{padding:15px 0;border-top:1px solid var(--line)}.control:first-of-type{border-top:0}
+.control-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:650;font-size:13px}.value{color:var(--blue);font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);margin:13px 0 5px;cursor:pointer}.range-labels{display:flex;justify-content:space-between;color:#8491a1;font-size:10px}
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
+.content{min-width:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.metric{padding:16px 17px;min-height:106px}.metric .label{font-size:11px;color:var(--muted);font-weight:650}.metric .number{font-size:25px;letter-spacing:-.04em;font-weight:760;margin:7px 0 3px;font-variant-numeric:tabular-nums}.metric .note{font-size:10px;color:var(--muted)}
+.green{color:var(--teal)}.negative{color:var(--red)}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.chart-card{padding:18px 18px 14px;min-width:0}.chart-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.chart-title h2{margin-bottom:5px}.chart-sub{font-size:11px;color:var(--muted);margin-bottom:12px}
+svg{width:100%;height:auto;overflow:visible;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#536173;margin-top:7px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.data-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.table-card{border:1px solid var(--line);border-radius:13px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.callout{background:var(--pale);border-radius:9px;padding:12px 13px;color:#536173;font-size:11px;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:15px;color:var(--muted);font-size:10px;line-height:1.55}
+button{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:11px;color:#435166;cursor:pointer}button:hover{border-color:#9aa9ba}
+@media(max-width:900px){main{padding:22px 18px}.layout{grid-template-columns:1fr}.panel{position:static}.metrics{grid-template-columns:repeat(2,1fr)}.chart-grid,.data-grid{grid-template-columns:1fr}}
+@media print{main{max-width:none;padding:12mm}.panel{position:static}.layout{grid-template-columns:260px 1fr}.chart-grid{grid-template-columns:1fr 1fr}button{display:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">FGI Group Holdings · STOWE</div><h1>Joint Venture Financial Model</h1><div class="sub">Greater Lisbon self-storage conversion · Interactive scenario dashboard</div></div>
+ <div class="tag">ILLUSTRATIVE MODEL · EUR</div>
+</header>
+<div class="layout">
+<aside class="panel">
+ <div class="eyebrow">Scenario controls</div><h2 style="margin-top:6px">Commercial assumptions</h2>
+ <div class="control">
+  <div class="control-head"><span>FGI profit / loss participation</span><span class="value" id="shareVal">20%</span></div>
+  <input id="share" type="range" min="0" max="50" step="5" value="20">
+  <div class="range-labels"><span>0% · Operator bears all</span><span>50% · Equal split</span></div>
+  <div class="hint">Applied to OpCo operating profit or loss after rent and operating costs.</div>
+ </div>
+ <div class="control">
+  <div class="control-head"><span>Property rent offered</span><span class="value" id="rentVal">€3.50/m²</span></div>
+  <input id="rent" type="range" min="2.5" max="6.5" step=".25" value="3.5">
+  <div class="range-labels"><span>€2.50 / m²</span><span>€6.50 / m²</span></div>
+  <div class="hint">Monthly rent per m² of gross floor area. Total rent is calculated using 1,200m² GFA.</div>
+ </div>
+ <div class="control">
+  <div class="control-head"><span>Facility occupancy</span><span class="value" id="occVal">67%</span></div>
+  <input id="occ" type="range" min="30" max="95" step="1" value="67">
+  <div class="range-labels"><span>30%</span><span>95%</span></div>
+  <div class="hint">Share of net lettable area occupied and generating rental income.</div>
+ </div>
+ <div class="callout"><b>Presentation tip:</b> Use the sliders live during the discussion. The charts and outputs recalculate immediately. Use your browser's print function to save a PDF.</div>
+</aside>
+<section class="content">
+ <div class="metrics">
+  <div class="metric"><div class="label">FGI monthly cash receipts</div><div class="number green" id="fgiIncome">€4,732</div><div class="note">Property rent + FGI P/L share</div></div>
+  <div class="metric"><div class="label">Operator profit / (loss)</div><div class="number" id="operatorProfit">€2,129</div><div class="note">Operator share of OpCo P/L</div></div>
+  <div class="metric"><div class="label">OpCo operating profit / (loss)</div><div class="number" id="opProfit">€2,661</div><div class="note">Before shareholder allocation</div></div>
+  <div class="metric"><div class="label">Operating break-even occupancy</div><div class="number" id="breakeven">49.9%</div><div class="note">At selected property rent</div></div>
+ </div>
+ <div class="chart-grid">
+  <div class="chart-card">
+   <div class="chart-title"><div><h2>Profit by occupancy level</h2><div class="chart-sub">Monthly cash outcome at the selected property rent</div></div><span class="tag" id="rentChartTag">€4,200 rent / mo</span></div>
+   <svg id="profitChart" viewBox="0 0 560 310" role="img" aria-label="FGI and operator monthly profit by occupancy"></svg>
+   <div class="legend"><span><i class="dot" style="background:#2457a7"></i>FGI cash receipts</span><span><i class="dot" style="background:#168477"></i>Operator profit share</span></div>
+  </div>
+  <div class="chart-card">
+   <div class="chart-title"><div><h2>Break-even occupancy by rent</h2><div class="chart-sub">Required occupancy to cover rent and other OpCo costs</div></div></div>
+   <svg id="beChart" viewBox="0 0 560 310" role="img" aria-label="Break-even occupancy at different rent offers"></svg>
+   <div class="legend"><span><i class="dot" style="background:#2457a7"></i>Break-even occupancy</span><span><i class="dot" style="background:#c18a35"></i>Selected rent</span></div>
+  </div>
+ </div>
+ <div class="data-grid">
+  <div class="table-card">
+   <h2>Monthly JV economics</h2>
+   <table><tbody id="economics"></tbody></table>
+   <div class="callout" id="lossNote">Positive OpCo operating profit is distributed according to the selected participation ratio.</div>
+  </div>
+  <div class="table-card">
+   <h2>Infrastructure investment payback</h2>
+   <table><tbody id="paybackTable"></tbody></table>
+   <div class="callout" id="paybackNote">Gross payback proxy assumes current rent and occupancy remain constant. It is not a net project IRR.</div>
+  </div>
+ </div>
+</section>
+</div>
+<footer>
+ <b>Model assumptions:</b> 1,200m² gross floor area; 850m² net lettable area (70.8% efficiency); €218 annual rental income per occupied m² (Portugal 2026 FEDESSA/CBRE benchmark); €3,500 monthly other OpCo operating costs (model assumption); €350/m² GFA conversion cost (indicative Sensorberg estimate); €420,000 total conversion investment. Revenue excludes VAT.<br><br>
+ <b>Interpretation:</b> Rent is paid to FGI before OpCo profit/loss allocation. FGI's percentage applies to OpCo profit or loss after rent and operating costs, not revenue. Therefore, participation changes how profit/loss is shared but does not change total OpCo break-even occupancy. Rent changes break-even occupancy.<br><br>
+ <b>Sources:</b> FEDESSA / CBRE, European Self Storage Industry Report 2026 (Portugal average annual rent per occupied m²); Sensorberg, self-storage development cost guidance (indicative conversion benchmark, approximately €350/m² GFA). These are planning benchmarks, not a contractor quote or site-specific appraisal. The €3,500 monthly operating-cost assumption is illustrative and should be replaced with a bottom-up operating budget. Payback excludes property-level expenses, financing, tax, maintenance, rent-free periods, working capital and residual asset value.
+</footer>
+</main>
+<script>
+const GFA=1200,NLA=850,RATE=218/12,OPEX=3500,CAPEX=350*GFA;
+const $=id=>document.getElementById(id);
+const euro=n=>(n<0?"−":"")+"€"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const pct=n=>n.toFixed(1)+"%";
+function svgText(x,y,t,anchor="middle",fill="#748195",size=10,weight=400){return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-weight="${weight}">${t}</text>`}
+function lineChart(el,series,opts){
+ const W=560,H=310,L=52,R=18,T=18,B=42,iw=W-L-R,ih=H-T-B;
+ const vals=series.flatMap(s=>s.values);let min=Math.min(0,...vals),max=Math.max(1,...vals);if(opts.zeroFloor)min=0;
+ const pad=(max-min)*.12||1;min-=pad;max+=pad;
+ const X=i=>L+i/(series[0].values.length-1)*iw,Y=v=>T+(max-v)/(max-min)*ih;
+ let out="";
+ for(let k=0;k<=4;k++){let v=min+(max-min)*k/4,y=Y(v);out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e9edf2"/>`+svgText(L-8,y+3,(v<0?"−€":"€")+Math.abs(v/1000).toFixed(1)+"k","end","#8793a2",9)}
+ if(min<0&&max>0){out+=`<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#9aa6b2" stroke-dasharray="4 4"/>`}
+ series.forEach(s=>{let points=s.values.map((v,i)=>`${X(i)},${Y(v)}`).join(" ");out+=`<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points}"/>`;s.values.forEach((v,i)=>{out+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.8" fill="${s.color}"/>`})});
+ const ticks=opts.labels; ticks.forEach((t,i)=>{if(i%2===0||i===ticks.length-1)out+=svgText(X(i),H-17,t,"middle","#748195",9)});
+ out+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#cfd7e1"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#cfd7e1"/>`;
+ el.innerHTML=out;
+}
+function breakChart(el,selectedRent){
+ const W=560,H=310,L=54,R=18,T=18,B=42,iw=W-L-R,ih=H-T-B;
+ const rents=Array.from({length:9},(_,i)=>2.5+i*.5),vals=rents.map(r=>(r*GFA+OPEX)/(NLA*RATE)*100);
+ const min=30,max=100,X=i=>L+i/(rents.length-1)*iw,Y=v=>T+(max-v)/(max-min)*ih;
+ let out="";
+ for(let k=0;k<=4;k++){let v=min+k*(max-min)/4,y=Y(v);out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e9edf2"/>`+svgText(L-8,y+3,v.toFixed(0)+"%","end","#8793a2",9)}
+ let points=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(" ");
+ out+=`<polyline fill="none" stroke="#2457a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points}"/>`;
+ vals.forEach((v,i)=>{out+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#2457a7"/>`;out+=svgText(X(i),H-17,"€"+rents[i].toFixed(1),"middle","#748195",9)});
+ let idx=Math.max(0,Math.min(8,Math.round((selectedRent-2.5)/.5)));
+ out+=`<line x1="${X(idx)}" y1="${T}" x2="${X(idx)}" y2="${H-B}" stroke="#c18a35" stroke-dasharray="5 4" stroke-width="2"/>`;
+ out+=`<circle cx="${X(idx)}" cy="${Y(vals[idx])}" r="6" fill="#c18a35" stroke="#fff" stroke-width="2"/>`;
+ out+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#cfd7e1"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#cfd7e1"/>`;
+ el.innerHTML=out;
+}
+function update(){
+ const s=+$("share").value,r=+$("rent").value,o=+$("occ").value;
+ const rentTotal=r*GFA,rev=NLA*RATE*o/100,profit=rev-rentTotal-OPEX,fgishare=profit*s/100,opshare=profit*(1-s/100),fgi=rentTotal+fgishare,be=(rentTotal+OPEX)/(NLA*RATE)*100;
+ $("shareVal").textContent=s+"%";$("rentVal").textContent="€"+r.toFixed(2)+"/m²";$("occVal").textContent=o+"%";
+ $("fgiIncome").textContent=euro(fgi);$("operatorProfit").textContent=euro(opshare);$("opProfit").textContent=euro(profit);$("breakeven").textContent=pct(be);
+ $("fgiIncome").className="number "+(fgi>=0?"green":"negative");$("operatorProfit").className="number "+(opshare>=0?"green":"negative");$("opProfit").className="number "+(profit>=0?"green":"negative");
+ $("rentChartTag").textContent=euro(rentTotal)+" rent / mo";
+ const rows=[
+ ["Storage revenue",euro(rev)],["Property rent paid to FGI",euro(rentTotal)],["Other OpCo operating costs",euro(OPEX)],["OpCo operating profit / (loss)",euro(profit)],["FGI share ("+s+"%)",euro(fgishare)],["Operator share ("+(100-s)+"%)",euro(opshare)],["FGI total cash receipts",euro(fgi)]
+ ];
+ $("economics").innerHTML=rows.map((x,i)=>`<tr><td style="${i===3||i===6?'font-weight:750':''}">${x[0]}</td><td style="${i===3||i===6?'font-weight:750':''}">${x[1]}</td></tr>`).join("");
+ const payback=fgi>0?CAPEX/(fgi*12):null;
+ $("paybackTable").innerHTML=[
+ ["Estimated conversion investment",euro(CAPEX)],["Monthly FGI cash receipts",euro(fgi)],["Annualised FGI cash receipts",euro(fgi*12)],["Gross cash-receipt payback",payback===null?"Not meaningful":payback.toFixed(1)+" years"]
+ ].map((x,i)=>`<tr><td style="${i===3?'font-weight:750':''}">${x[0]}</td><td style="${i===3?'font-weight:750':''}">${x[1]}</td></tr>`).join("");
+ $("lossNote").textContent=profit>=0?`The OpCo generates ${euro(profit)} monthly operating profit. FGI receives ${euro(fgishare)} as its ${s}% share; the operator receives ${euro(opshare)}.`:`The OpCo incurs a monthly operating loss of ${euro(-profit)}. FGI's allocated loss is ${euro(-fgishare)} and the operator's allocated loss is ${euro(-opshare)}. Rent is shown separately and is not automatically waived.`;
+ $("paybackNote").textContent=payback===null?"FGI cash receipts are zero or negative; a simple payback period cannot be calculated.":`Gross payback proxy = €420,000 divided by annualised FGI cash receipts (${euro(fgi*12)}). It assumes current rent and occupancy remain constant; it is not net project IRR.`;
+ const occs=Array.from({length:14},(_,i)=>30+i*5),fgis=[],ops=[];
+ occs.forEach(v=>{let p=NLA*RATE*v/100-rentTotal-OPEX;fgis.push(rentTotal+p*s/100);ops.push(p*(1-s/100))});
+ lineChart($("profitChart"),[{values:fgis,color:"#2457a7"},{values:ops,color:"#168477"}],{labels:occs.map(x=>x+"%")});
+ breakChart($("beChart"),r);
+}
+["share","rent","occ"].forEach(id=>$(id).addEventListener("input",update));
+update();
+</script>
+</body>
+</html>
